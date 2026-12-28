@@ -1,0 +1,3 @@
+validator,items,accepted,rejected,acceptance_pct,accepted_used,rejected_used,strata,strata_usable,strata_only_accepted,strata_only_rejected,strata_single,cells,cells_usable
+format,1080,551,529,51.01851851851852,551,379,36,31,0,5,0,9,9
+judge,1080,602,478,55.74074074074075,602,478,36,36,0,0,0,9,9

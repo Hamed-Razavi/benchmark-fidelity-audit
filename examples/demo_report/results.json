@@ -1,0 +1,532 @@
+{
+ "settings": {
+  "margin": 5.0,
+  "margins": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "alpha": 0.05,
+  "bootstrap": 2000,
+  "permutations": 2000,
+  "seed": 1,
+  "variance": "group",
+  "scale": 100.0,
+  "unit": "pp"
+ },
+ "conditions": [
+  "agent1",
+  "agent2",
+  "agent3"
+ ],
+ "references": {
+  "broad": 270,
+  "narrow": 270
+ },
+ "notes": [],
+ "coverage": [
+  {
+   "validator": "format",
+   "items": 1080,
+   "accepted": 551,
+   "rejected": 529,
+   "acceptance_pct": 51.01851851851852,
+   "accepted_used": 551,
+   "rejected_used": 379,
+   "strata": 36,
+   "strata_usable": 31,
+   "strata_only_accepted": 0,
+   "strata_only_rejected": 5,
+   "strata_single": 0,
+   "cells": 9,
+   "cells_usable": 9
+  },
+  {
+   "validator": "judge",
+   "items": 1080,
+   "accepted": 602,
+   "rejected": 478,
+   "acceptance_pct": 55.74074074074075,
+   "accepted_used": 602,
+   "rejected_used": 478,
+   "strata": 36,
+   "strata_usable": 36,
+   "strata_only_accepted": 0,
+   "strata_only_rejected": 0,
+   "strata_single": 0,
+   "cells": 9,
+   "cells_usable": 9
+  }
+ ],
+ "gaps": [
+  {
+   "validator": "format",
+   "reference": "broad",
+   "cells": 9,
+   "rmsd_accepted": 12.545802953745538,
+   "rmsd_rejected": 12.656968507846408,
+   "D": 0.11116555410086992,
+   "se": 1.694243163597534,
+   "lo95": -3.209490053796407,
+   "hi95": 3.4318211619981467,
+   "lo90": -2.675617090515188,
+   "hi90": 2.8979481987169278,
+   "p_permutation": 0.9500249875062469,
+   "p_wald": 0.9476853856200027,
+   "smallest_margin": 2.8979481987169278,
+   "distance_near_zero": false,
+   "mostly_level": true,
+   "level_accepted": -13.177751770543624,
+   "level_rejected": -12.640634773216814,
+   "p_equivalence_1": 0.2999235676950689,
+   "p_equivalence_2": 0.13245641005161077,
+   "p_equivalence_3": 0.044088964915300205,
+   "p_equivalence_4": 0.010857324683817877,
+   "p_equivalence_5": 0.001953611346428608,
+   "p_permutation_holm": 0.9500249875062469,
+   "p_wald_holm": 0.9476853856200027,
+   "equivalent": true,
+   "conclusion": "equivalent within the margin"
+  },
+  {
+   "validator": "format",
+   "reference": "narrow",
+   "cells": 9,
+   "rmsd_accepted": 13.376754214488487,
+   "rmsd_rejected": 14.811747156188313,
+   "D": 1.4349929416998253,
+   "se": 1.7434054092953128,
+   "lo95": -1.9820188979242535,
+   "hi95": 4.852004781323904,
+   "lo90": -1.4326544194012072,
+   "hi90": 4.3026403028008575,
+   "p_permutation": 0.39980009995002497,
+   "p_wald": 0.4104524499753931,
+   "smallest_margin": 4.3026403028008575,
+   "distance_near_zero": false,
+   "mostly_level": true,
+   "level_accepted": 14.188503373489302,
+   "level_rejected": 14.725620370816115,
+   "p_equivalence_1": 0.5985159279511308,
+   "p_equivalence_2": 0.3729378149605971,
+   "p_equivalence_3": 0.1846800925087358,
+   "p_equivalence_4": 0.07061006583830184,
+   "p_equivalence_5": 0.02043469682528869,
+   "p_permutation_holm": 0.39980009995002497,
+   "p_wald_holm": 0.4104524499753931,
+   "equivalent": true,
+   "conclusion": "equivalent within the margin"
+  },
+  {
+   "validator": "judge",
+   "reference": "broad",
+   "cells": 9,
+   "rmsd_accepted": 18.409905768578195,
+   "rmsd_rejected": 6.4370338250322305,
+   "D": -11.972871943545965,
+   "se": 1.7573536258349958,
+   "lo95": -15.417221785452027,
+   "hi95": -8.528522101639902,
+   "lo90": -14.863462084415161,
+   "hi90": -9.082281802676768,
+   "p_permutation": 0.0004997501249375312,
+   "p_wald": 9.557593749746969e-12,
+   "smallest_margin": 14.863462084415161,
+   "distance_near_zero": true,
+   "mostly_level": true,
+   "level_accepted": -18.707129374674633,
+   "level_rejected": -7.516938560913509,
+   "p_equivalence_1": 0.9999999997867057,
+   "p_equivalence_2": 0.9999999930630339,
+   "p_equivalence_3": 0.999999835388147,
+   "p_equivalence_4": 0.9999971451360662,
+   "p_equivalence_5": 0.9999637342443884,
+   "p_permutation_holm": 0.0009995002498750624,
+   "p_wald_holm": 1.9115187499493938e-11,
+   "equivalent": false,
+   "conclusion": "different"
+  },
+  {
+   "validator": "judge",
+   "reference": "narrow",
+   "cells": 9,
+   "rmsd_accepted": 8.506989120099483,
+   "rmsd_rejected": 19.320813133027258,
+   "D": 10.813824012927773,
+   "se": 1.61020078040499,
+   "lo95": 7.657888450562087,
+   "hi95": 13.969759575293459,
+   "lo90": 8.165278818475503,
+   "hi90": 13.462369207380043,
+   "p_permutation": 0.0004997501249375312,
+   "p_wald": 1.870072252170419e-11,
+   "smallest_margin": 13.462369207380043,
+   "distance_near_zero": false,
+   "mostly_level": true,
+   "level_accepted": 8.65912576935829,
+   "level_rejected": 19.849316583119418,
+   "p_equivalence_1": 0.9999999994520693,
+   "p_equivalence_2": 0.9999999779685064,
+   "p_equivalence_3": 0.9999993910458371,
+   "p_equivalence_4": 0.9999884014125514,
+   "p_equivalence_5": 0.9998472673529661,
+   "p_permutation_holm": 0.0009995002498750624,
+   "p_wald_holm": 3.740144504340838e-11,
+   "equivalent": false,
+   "conclusion": "different"
+  }
+ ],
+ "bounds": [
+  {
+   "validator": "format",
+   "cells": 9,
+   "rmsd_accepted_rejected": -2.3641707411451955,
+   "upper95": 5.728908027828156,
+   "mean_rejected_minus_accepted": 0.5371169973268122,
+   "lo95": -2.482660041809897,
+   "hi95": 3.556894036463521
+  },
+  {
+   "validator": "judge",
+   "cells": 9,
+   "rmsd_accepted_rejected": 10.909550832469323,
+   "upper95": 13.18809112673896,
+   "mean_rejected_minus_accepted": 11.190190813761124,
+   "lo95": 8.552260253630507,
+   "hi95": 13.82812137389174
+  }
+ ],
+ "reference_distances": [
+  {
+   "reference_1": "broad",
+   "reference_2": "narrow",
+   "cells": 9,
+   "rmsd": 27.0796622189455,
+   "lo95": 23.867378598936206,
+   "hi95": 30.291945838954796
+  }
+ ],
+ "reference_dependence": [
+  {
+   "validator": "format",
+   "reference_1": "broad",
+   "reference_2": "narrow",
+   "cells": 9,
+   "msd_gap_1": 2.801680054405481,
+   "msd_gap_2": 40.450300504017086,
+   "sign_changes": false,
+   "weight_on_reference_2_at_zero": null
+  },
+  {
+   "validator": "judge",
+   "reference_1": "broad",
+   "reference_2": "narrow",
+   "cells": 9,
+   "msd_gap_1": -297.4892259433196,
+   "msd_gap_2": 300.92495623186755,
+   "sign_changes": true,
+   "weight_on_reference_2_at_zero": 0.4971293040916415
+  }
+ ],
+ "cells": [
+  {
+   "validator": "format",
+   "reference": "broad",
+   "cell": "banking/forbidden",
+   "accepted": 44.283413848631206,
+   "rejected": 43.19645732689212,
+   "reference_mean": 55.925925925925924
+  },
+  {
+   "validator": "format",
+   "reference": "broad",
+   "cell": "banking/missing",
+   "accepted": 40.886699507389146,
+   "rejected": 45.53913519430761,
+   "reference_mean": 52.96296296296297
+  },
+  {
+   "validator": "format",
+   "reference": "broad",
+   "cell": "banking/outdated",
+   "accepted": 56.83827353094121,
+   "rejected": 56.42225689027561,
+   "reference_mean": 67.77777777777777
+  },
+  {
+   "validator": "format",
+   "reference": "broad",
+   "cell": "files/forbidden",
+   "accepted": 35.345094398019114,
+   "rejected": 27.839678118229656,
+   "reference_mean": 47.77777777777777
+  },
+  {
+   "validator": "format",
+   "reference": "broad",
+   "cell": "files/missing",
+   "accepted": 46.97380307136398,
+   "rejected": 48.76543209876543,
+   "reference_mean": 61.111111111111114
+  },
+  {
+   "validator": "format",
+   "reference": "broad",
+   "cell": "files/outdated",
+   "accepted": 41.36042657443432,
+   "rejected": 40.654272949992794,
+   "reference_mean": 51.481481481481474
+  },
+  {
+   "validator": "format",
+   "reference": "broad",
+   "cell": "travel/forbidden",
+   "accepted": 42.07720196203874,
+   "rejected": 43.655363616975926,
+   "reference_mean": 55.55555555555555
+  },
+  {
+   "validator": "format",
+   "reference": "broad",
+   "cell": "travel/missing",
+   "accepted": 54.41919191919185,
+   "rejected": 53.367003367003385,
+   "reference_mean": 71.11111111111113
+  },
+  {
+   "validator": "format",
+   "reference": "broad",
+   "cell": "travel/outdated",
+   "accepted": 45.512425549394116,
+   "rejected": 53.09098377490247,
+   "reference_mean": 62.59259259259259
+  },
+  {
+   "validator": "format",
+   "reference": "narrow",
+   "cell": "banking/forbidden",
+   "accepted": 44.283413848631206,
+   "rejected": 43.19645732689212,
+   "reference_mean": 31.48148148148148
+  },
+  {
+   "validator": "format",
+   "reference": "narrow",
+   "cell": "banking/missing",
+   "accepted": 40.886699507389146,
+   "rejected": 45.53913519430761,
+   "reference_mean": 26.296296296296294
+  },
+  {
+   "validator": "format",
+   "reference": "narrow",
+   "cell": "banking/outdated",
+   "accepted": 56.83827353094121,
+   "rejected": 56.42225689027561,
+   "reference_mean": 48.51851851851851
+  },
+  {
+   "validator": "format",
+   "reference": "narrow",
+   "cell": "files/forbidden",
+   "accepted": 35.345094398019114,
+   "rejected": 27.839678118229656,
+   "reference_mean": 18.148148148148145
+  },
+  {
+   "validator": "format",
+   "reference": "narrow",
+   "cell": "files/missing",
+   "accepted": 46.97380307136398,
+   "rejected": 48.76543209876543,
+   "reference_mean": 31.48148148148148
+  },
+  {
+   "validator": "format",
+   "reference": "narrow",
+   "cell": "files/outdated",
+   "accepted": 41.36042657443432,
+   "rejected": 40.654272949992794,
+   "reference_mean": 26.296296296296294
+  },
+  {
+   "validator": "format",
+   "reference": "narrow",
+   "cell": "travel/forbidden",
+   "accepted": 42.07720196203874,
+   "rejected": 43.655363616975926,
+   "reference_mean": 29.629629629629626
+  },
+  {
+   "validator": "format",
+   "reference": "narrow",
+   "cell": "travel/missing",
+   "accepted": 54.41919191919185,
+   "rejected": 53.367003367003385,
+   "reference_mean": 38.51851851851851
+  },
+  {
+   "validator": "format",
+   "reference": "narrow",
+   "cell": "travel/outdated",
+   "accepted": 45.512425549394116,
+   "rejected": 53.09098377490247,
+   "reference_mean": 29.629629629629626
+  },
+  {
+   "validator": "judge",
+   "reference": "broad",
+   "cell": "banking/forbidden",
+   "accepted": 37.20608575380353,
+   "rejected": 47.05701552174584,
+   "reference_mean": 55.925925925925924
+  },
+  {
+   "validator": "judge",
+   "reference": "broad",
+   "cell": "banking/missing",
+   "accepted": 32.45925925925929,
+   "rejected": 48.23703703703699,
+   "reference_mean": 52.96296296296297
+  },
+  {
+   "validator": "judge",
+   "reference": "broad",
+   "cell": "banking/outdated",
+   "accepted": 49.95108315863031,
+   "rejected": 62.36198462613558,
+   "reference_mean": 67.77777777777777
+  },
+  {
+   "validator": "judge",
+   "reference": "broad",
+   "cell": "files/forbidden",
+   "accepted": 31.170681170681164,
+   "rejected": 36.18233618233617,
+   "reference_mean": 47.77777777777777
+  },
+  {
+   "validator": "judge",
+   "reference": "broad",
+   "cell": "files/missing",
+   "accepted": 43.53857041755125,
+   "rejected": 51.125265392781316,
+   "reference_mean": 61.111111111111114
+  },
+  {
+   "validator": "judge",
+   "reference": "broad",
+   "cell": "files/outdated",
+   "accepted": 37.56069694373035,
+   "rejected": 45.48700371322479,
+   "reference_mean": 51.481481481481474
+  },
+  {
+   "validator": "judge",
+   "reference": "broad",
+   "cell": "travel/forbidden",
+   "accepted": 33.50649350649351,
+   "rejected": 50.75036075036073,
+   "reference_mean": 55.55555555555555
+  },
+  {
+   "validator": "judge",
+   "reference": "broad",
+   "cell": "travel/missing",
+   "accepted": 49.50326797385616,
+   "rejected": 62.47058823529411,
+   "reference_mean": 71.11111111111113
+  },
+  {
+   "validator": "judge",
+   "reference": "broad",
+   "cell": "travel/outdated",
+   "accepted": 43.03599374021907,
+   "rejected": 54.972257789159194,
+   "reference_mean": 62.59259259259259
+  },
+  {
+   "validator": "judge",
+   "reference": "narrow",
+   "cell": "banking/forbidden",
+   "accepted": 37.20608575380353,
+   "rejected": 47.05701552174584,
+   "reference_mean": 31.48148148148148
+  },
+  {
+   "validator": "judge",
+   "reference": "narrow",
+   "cell": "banking/missing",
+   "accepted": 32.45925925925929,
+   "rejected": 48.23703703703699,
+   "reference_mean": 26.296296296296294
+  },
+  {
+   "validator": "judge",
+   "reference": "narrow",
+   "cell": "banking/outdated",
+   "accepted": 49.95108315863031,
+   "rejected": 62.36198462613558,
+   "reference_mean": 48.51851851851851
+  },
+  {
+   "validator": "judge",
+   "reference": "narrow",
+   "cell": "files/forbidden",
+   "accepted": 31.170681170681164,
+   "rejected": 36.18233618233617,
+   "reference_mean": 18.148148148148145
+  },
+  {
+   "validator": "judge",
+   "reference": "narrow",
+   "cell": "files/missing",
+   "accepted": 43.53857041755125,
+   "rejected": 51.125265392781316,
+   "reference_mean": 31.48148148148148
+  },
+  {
+   "validator": "judge",
+   "reference": "narrow",
+   "cell": "files/outdated",
+   "accepted": 37.56069694373035,
+   "rejected": 45.48700371322479,
+   "reference_mean": 26.296296296296294
+  },
+  {
+   "validator": "judge",
+   "reference": "narrow",
+   "cell": "travel/forbidden",
+   "accepted": 33.50649350649351,
+   "rejected": 50.75036075036073,
+   "reference_mean": 29.629629629629626
+  },
+  {
+   "validator": "judge",
+   "reference": "narrow",
+   "cell": "travel/missing",
+   "accepted": 49.50326797385616,
+   "rejected": 62.47058823529411,
+   "reference_mean": 38.51851851851851
+  },
+  {
+   "validator": "judge",
+   "reference": "narrow",
+   "cell": "travel/outdated",
+   "accepted": 43.03599374021907,
+   "rejected": 54.972257789159194,
+   "reference_mean": 29.629629629629626
+  }
+ ],
+ "warnings": [
+  "format: the comparison uses 551 of 551 accepted and 379 of 529 rejected items. Strata with one side only cannot be matched, so the result does not describe them.",
+  "format, reference broad: more than half of a squared distance is one common shift (mean outcome minus reference: accepted -13.2, rejected -12.6). D then mostly says whose average is nearer to the reference. Faulty items can come nearer to a harder reference; this is not better quality.",
+  "format, reference narrow: more than half of a squared distance is one common shift (mean outcome minus reference: accepted +14.2, rejected +14.7). D then mostly says whose average is nearer to the reference. Faulty items can come nearer to a harder reference; this is not better quality.",
+  "judge, reference broad: a distance is not clearly above zero. The interval of D is unreliable there, so no equivalence is claimed.",
+  "judge, reference broad: more than half of a squared distance is one common shift (mean outcome minus reference: accepted -18.7, rejected -7.5). D then mostly says whose average is nearer to the reference. Faulty items can come nearer to a harder reference; this is not better quality.",
+  "judge, reference narrow: more than half of a squared distance is one common shift (mean outcome minus reference: accepted +8.7, rejected +19.8). D then mostly says whose average is nearer to the reference. Faulty items can come nearer to a harder reference; this is not better quality.",
+  "judge: the sign of D depends on the reference (broad or narrow)."
+ ]
+}

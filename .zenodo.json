@@ -1,0 +1,11 @@
+{
+  "title": "Benchmark Fidelity Audit (bfaudit)",
+  "upload_type": "software",
+  "version": "0.1.0",
+  "license": "MIT",
+  "access_right": "open",
+  "creators": [{"name": "Razavi, Hamed", "affiliation": "Towson University"}],
+  "description": "Compares the behaviour that accepted and rejected items of a synthetic benchmark cause in tested systems with one or more reference benchmarks. Reports coverage, difference and equivalence tests, and dependence on the reference. Calls no model.",
+  "keywords": ["synthetic benchmarks", "benchmark validity", "LLM agents", "equivalence testing"],
+  "notes": "Written with the help of an AI assistant (Claude, Anthropic)."
+}

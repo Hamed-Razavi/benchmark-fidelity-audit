@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bfaudit"
+version = "0.1.0"
+description = "Do accepted benchmark items behave more like a reference benchmark than rejected ones?"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "Hamed Razavi" }]
+dependencies = ["numpy>=1.22", "matplotlib>=3.5"]
+
+[project.scripts]
+bfaudit = "bfaudit.cli:main"
+
+[tool.setuptools]
+packages = ["bfaudit"]

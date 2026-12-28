@@ -1,0 +1,3 @@
+validator,reference_1,reference_2,cells,msd_gap_1,msd_gap_2,sign_changes,weight_on_reference_2_at_zero
+format,broad,narrow,9,2.801680054405481,40.450300504017086,False,
+judge,broad,narrow,9,-297.4892259433196,300.92495623186755,True,0.4971293040916415

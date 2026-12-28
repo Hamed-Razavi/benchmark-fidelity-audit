@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Benchmark Fidelity Audit (simulated data)</title><style>body{font:16px/1.55 system-ui,sans-serif;color:#191919;background:#fff;max-width:60rem;margin:2rem auto;padding:0 1rem}table{border-collapse:collapse;font-size:.85rem}th,td{border-bottom:1px solid #e3e3e3;padding:.35rem .6rem;text-align:left;font-variant-numeric:tabular-nums}.t{overflow-x:auto}img{max-width:100%}pre{background:#f6f6f6;padding:1rem;overflow-x:auto}em{color:#666;font-style:normal;font-size:.9rem}</style></head><body>
+<h1>Benchmark Fidelity Audit (simulated data)</h1>
+<p>Made with bfaudit 0.1.0. Seed 1, 2000 bootstrap draws, 2000 permutations, variance estimate: group.</p>
+<p><strong>Question.</strong> Are items that a validator accepts closer to a reference benchmark in the behaviour they cause than items it rejects?</p>
+<p>D is the distance (RMSD) of rejected items minus the distance of accepted items, in pp. Positive: accepted items are closer to the reference.</p>
+<h2>Result</h2>
+<ul><li><strong>format, reference broad: equivalent within the margin.</strong> D = +0.11 [-3.21, +3.43]; equivalent for every margin above 2.90 pp.</li></ul>
+<ul><li><strong>format, reference narrow: equivalent within the margin.</strong> D = +1.43 [-1.98, +4.85]; equivalent for every margin above 4.30 pp.</li></ul>
+<ul><li><strong>judge, reference broad: different.</strong> D = -11.97 [-15.42, -8.53]; equivalent for every margin above 14.86 pp. A distance is too close to zero for a reliable interval.</li></ul>
+<ul><li><strong>judge, reference narrow: different.</strong> D = +10.81 [+7.66, +13.97]; equivalent for every margin above 13.46 pp.</li></ul>
+<h2>Read this first</h2>
+<ul><li>format: the comparison uses 551 of 551 accepted and 379 of 529 rejected items. Strata with one side only cannot be matched, so the result does not describe them.</li></ul>
+<ul><li>format, reference broad: more than half of a squared distance is one common shift (mean outcome minus reference: accepted -13.2, rejected -12.6). D then mostly says whose average is nearer to the reference. Faulty items can come nearer to a harder reference; this is not better quality.</li></ul>
+<ul><li>format, reference narrow: more than half of a squared distance is one common shift (mean outcome minus reference: accepted +14.2, rejected +14.7). D then mostly says whose average is nearer to the reference. Faulty items can come nearer to a harder reference; this is not better quality.</li></ul>
+<ul><li>judge, reference broad: a distance is not clearly above zero. The interval of D is unreliable there, so no equivalence is claimed.</li></ul>
+<ul><li>judge, reference broad: more than half of a squared distance is one common shift (mean outcome minus reference: accepted -18.7, rejected -7.5). D then mostly says whose average is nearer to the reference. Faulty items can come nearer to a harder reference; this is not better quality.</li></ul>
+<ul><li>judge, reference narrow: more than half of a squared distance is one common shift (mean outcome minus reference: accepted +8.7, rejected +19.8). D then mostly says whose average is nearer to the reference. Faulty items can come nearer to a harder reference; this is not better quality.</li></ul>
+<ul><li>judge: the sign of D depends on the reference (broad or narrow).</li></ul>
+<h2>Coverage</h2>
+<p>Accepted and rejected items are compared only inside strata (configuration × cell) that hold both. Everything else is outside the result.</p>
+<div class=t><table><tr><th>Validator</th><th>Accepted</th><th>Rejected</th><th>Acceptance</th><th>Accepted used</th><th>Rejected used</th><th>Strata usable</th><th>Only accepted</th><th>Only rejected</th><th>Cells usable</th></tr><tr><td>format</td><td>551</td><td>529</td><td>51.0%</td><td>551</td><td>379</td><td>31/36</td><td>0</td><td>5</td><td>9/9</td></tr><tr><td>judge</td><td>602</td><td>478</td><td>55.7%</td><td>602</td><td>478</td><td>36/36</td><td>0</td><td>0</td><td>9/9</td></tr></table></div>
+<p><img src="fig_coverage.png" alt="How many accepted and rejected items the matched comparison can use."></p>
+<p><em>How many accepted and rejected items the matched comparison can use.</em></p>
+<h2>Difference between accepted and rejected items</h2>
+<div class=t><table><tr><th>Validator</th><th>Reference</th><th>RMSD accepted</th><th>RMSD rejected</th><th>D [95%]</th><th>90% interval</th><th>p (permutation, Holm)</th><th>p (D=0, Holm)</th><th>Conclusion</th></tr><tr><td>format</td><td>broad</td><td>12.55</td><td>12.66</td><td>+0.11 [-3.21, +3.43]</td><td>[-2.68, +2.90]</td><td>0.950</td><td>0.948</td><td>equivalent within the margin</td></tr><tr><td>format</td><td>narrow</td><td>13.38</td><td>14.81</td><td>+1.43 [-1.98, +4.85]</td><td>[-1.43, +4.30]</td><td>0.400</td><td>0.410</td><td>equivalent within the margin</td></tr><tr><td>judge</td><td>broad</td><td>18.41</td><td>6.44</td><td>-11.97 [-15.42, -8.53]</td><td>[-14.86, -9.08]</td><td>&lt;0.001</td><td>&lt;0.001</td><td>different</td></tr><tr><td>judge</td><td>narrow</td><td>8.51</td><td>19.32</td><td>+10.81 [+7.66, +13.97]</td><td>[+8.17, +13.46]</td><td>&lt;0.001</td><td>&lt;0.001</td><td>different</td></tr></table></div>
+<p>Average difference from the reference (mean outcome minus reference mean). If it is close to the RMSD, the distance is mostly one common shift:</p>
+<div class=t><table><tr><th>Validator</th><th>Reference</th><th>Accepted</th><th>Rejected</th></tr><tr><td>format</td><td>broad</td><td>-13.2</td><td>-12.6</td></tr><tr><td>format</td><td>narrow</td><td>+14.2</td><td>+14.7</td></tr><tr><td>judge</td><td>broad</td><td>-18.7</td><td>-7.5</td></tr><tr><td>judge</td><td>narrow</td><td>+8.7</td><td>+19.8</td></tr></table></div>
+<p>The two p-values test different hypotheses. The permutation test asks whether acceptance is unrelated to behaviour inside the strata; it can be small although both groups are equally far from the reference. The other test asks whether D is zero, with a normal approximation. Holm's correction runs over the validators of one reference.</p>
+<p><img src="fig_difference.png" alt="Difference between the distances of rejected and accepted items to each reference, with 95% intervals. Dashed lines: equivalence margin."></p>
+<p><em>Difference between the distances of rejected and accepted items to each reference, with 95% intervals. Dashed lines: equivalence margin.</em></p>
+<h2>Equivalence at several margins</h2>
+<p>p-values of two one-sided tests, not corrected for the number of validators. The margin of the conclusion is 5 pp; say why it is small enough for your use, and fix it before you see results.</p>
+<div class=t><table><tr><th>Validator</th><th>Reference</th><th>±1 pp</th><th>±2 pp</th><th>±3 pp</th><th>±4 pp</th><th>±5 pp</th><th>Smallest margin</th></tr><tr><td>format</td><td>broad</td><td>0.300</td><td>0.132</td><td>0.044</td><td>0.011</td><td>0.002</td><td>2.90</td></tr><tr><td>format</td><td>narrow</td><td>0.599</td><td>0.373</td><td>0.185</td><td>0.071</td><td>0.020</td><td>4.30</td></tr><tr><td>judge</td><td>broad</td><td>1.000</td><td>1.000</td><td>1.000</td><td>1.000</td><td>1.000</td><td>14.86</td></tr><tr><td>judge</td><td>narrow</td><td>1.000</td><td>1.000</td><td>1.000</td><td>1.000</td><td>1.000</td><td>13.46</td></tr></table></div>
+<h2>Dependence on the reference</h2>
+<p>Distance between the references themselves:</p>
+<div class=t><table><tr><th>Reference 1</th><th>Reference 2</th><th>Cells</th><th>RMSD [95%]</th></tr><tr><td>broad</td><td>narrow</td><td>9</td><td>27.1 [23.9, 30.3]</td></tr></table></div>
+<div class=t><table><tr><th>Validator</th><th>References</th><th>Sign changes</th><th>Weight on the second reference where it changes</th></tr><tr><td>format</td><td>broad → narrow</td><td>no</td><td>–</td></tr><tr><td>judge</td><td>broad → narrow</td><td>yes</td><td>0.50</td></tr></table></div>
+<p><img src="fig_reference.png" alt="Rejected minus accepted squared distance when the reference is a mixture of two references. A line that crosses zero changes the direction of the result."></p>
+<p><em>Rejected minus accepted squared distance when the reference is a mixture of two references. A line that crosses zero changes the direction of the result.</em></p>
+<p>For <strong>any</strong> reference over the same cells and conditions, |D| cannot exceed the distance between accepted and rejected items. This bound needs no reference:</p>
+<div class=t><table><tr><th>Validator</th><th>Largest possible size of D</th><th>95% upper bound</th><th>Equivalence holds for any reference?</th><th>Mean outcome, rejected − accepted [95%]</th></tr><tr><td>format</td><td>0.0</td><td>5.7</td><td>not guaranteed</td><td>+0.5 [-2.5, +3.6]</td></tr><tr><td>judge</td><td>10.9</td><td>13.2</td><td>not guaranteed</td><td>+11.2 [+8.6, +13.8]</td></tr></table></div>
+<h2>Limits of this audit</h2>
+<ul><li>Fidelity is always relative to the references given. They are not the real world unless they were sampled from it.</li><li>Acceptance is not random. The result is an association inside strata, not an effect of the validator.</li><li>"Inconclusive" does not mean "no difference"; "equivalent" means only that differences of the margin or more are not compatible with the data.</li><li>The audit does not check whether items are correct, realistic or useful. Closer to the reference does not mean better: items with a wrong answer key can come closer to a harder reference.</li><li>Intervals use a normal approximation and are too narrow when distances are close to zero or strata are very small.</li></ul>
+<h2>Settings</h2>
+<pre>{
+ &quot;settings&quot;: {
+  &quot;margin&quot;: 5.0,
+  &quot;margins&quot;: [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  &quot;alpha&quot;: 0.05,
+  &quot;bootstrap&quot;: 2000,
+  &quot;permutations&quot;: 2000,
+  &quot;seed&quot;: 1,
+  &quot;variance&quot;: &quot;group&quot;,
+  &quot;scale&quot;: 100.0,
+  &quot;unit&quot;: &quot;pp&quot;
+ },
+ &quot;conditions&quot;: [
+  &quot;agent1&quot;,
+  &quot;agent2&quot;,
+  &quot;agent3&quot;
+ ],
+ &quot;references&quot;: {
+  &quot;broad&quot;: 270,
+  &quot;narrow&quot;: 270
+ }
+}</pre>
+</body></html>
